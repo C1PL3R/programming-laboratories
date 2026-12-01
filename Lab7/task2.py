@@ -51,7 +51,7 @@ def get_max_distance(coordinate_pairs: list[tuple]) -> tuple[float, tuple[tuple,
     return max(distance_list)
 
 
-def is_collinear(cor1: tuple, cor2: tuple, cor3: tuple) -> bool:
+def is_collinear(cor1: tuple, cor2: tuple, cor3: tuple) -> bool: #ЗРОБИТИ ЦИКЛ
     """Check if three points are collinear"""
     v1_x = cor2[0] - cor1[0]
     v1_y = cor2[1] - cor1[1]
@@ -62,9 +62,9 @@ def is_collinear(cor1: tuple, cor2: tuple, cor3: tuple) -> bool:
     v2_z = cor3[2] - cor1[2]
 
     return (
-            v1_x * v2_y == v1_y * v2_x
-            and v1_y * v2_z == v1_z * v2_y
-            and v1_x * v2_z == v1_z * v2_x
+        v1_x * v2_y == v1_y * v2_x
+        and v1_y * v2_z == v1_z * v2_y
+        and v1_x * v2_z == v1_z * v2_x
     )
 
 
@@ -108,17 +108,62 @@ def get_right_angle(triangle: tuple[tuple, tuple, tuple] | None) -> tuple | None
 
     return cor3
 
-def mode_a(): #ДОПИСАТИ ЧОТИРИКУТНИКИ!!!!!!!!
-    input_placeholder = "Введіть точки у тривимірному просторі (у форматі 'X1 Y1 Z1, X2 Y2 Z2, X3 Y3 Z3'): "
-    coordinates = split_points(input(input_placeholder).strip())
 
+def cross_product(vector1, vector2):
+    return (vector1[1] * vector2[2] - vector1[2] * vector2[1],
+            vector1[2] * vector2[0] - vector1[0] * vector2[2],
+            vector1[0] * vector2[1] - vector1[1] * vector2[0])
+
+
+def scalar_product(cross_product, vector3):
+    return (cross_product[0] * vector3[0] + cross_product[1] * vector3[1] + cross_product[2] * vector3[2])
+
+
+def scalar_triple_product(vector1, vector2, vector3):
+    return scalar_product(cross_product(vector1, vector2), vector3)
+
+
+def get_planar_rectangle(coordinate_triples: list[tuple, tuple, tuple, tuple] | None):
+    planar_rectangles_cor = []
+    area = 0
+    perimeter = 0
+    for cor1, cor2, cor3, cor4 in coordinate_triples:
+        ab = (cor2[0] - cor1[0], cor2[1] - cor1[1], cor2[2] - cor1[2])
+        ac = (cor3[0] - cor1[0], cor3[1] - cor1[1], cor3[2] - cor1[2])
+        ad = (cor4[0] - cor1[0], cor4[1] - cor1[1], cor4[2] - cor1[2])
+        cb = (cor2[0] - cor3[0], cor2[1] - cor3[1], cor2[2] - cor3[2])
+
+        distance_ab = calculate_distance(cor1, cor2)
+        distance_ac = calculate_distance(cor2, cor3)
+
+        scalar = scalar_triple_product(ab, ac, ad)
+        if scalar == 0 and ad == cb:
+            area, perimeter = get_area_and_perimeter_of_rectangle(distance_ab, distance_ac)
+
+            planar_rectangles_cor.append((cor1, cor2, cor3, cor4))
+
+    return planar_rectangles_cor, area, perimeter
+
+def get_area_and_perimeter_of_rectangle(ab, ac):
+    return ab*ac, 2*(ab + ac)
+
+
+def mode_a(coordinates: list[tuple]):
     pairs_of_coordinates = get_coordinates_combinates(coordinates, 2)
     triple_of_coordinates = get_coordinates_combinates(coordinates, 3)
+    quadruples_points = get_coordinates_combinates(coordinates, 4)
 
-    if pairs_of_coordinates is not None and triple_of_coordinates is not None:
+    if ((pairs_of_coordinates is not None) and
+            (triple_of_coordinates is not None) and
+            (quadruples_points is not None)):
         max_distance = get_max_distance(pairs_of_coordinates)
+
         count_degenerate_triple = get_count_degenerate_triples(triple_of_coordinates)
+
         right_triangles = get_right_triangle(triple_of_coordinates)
+
+        planar_rectangle, area, perimeter = get_planar_rectangle(quadruples_points)
+
 
         if count_degenerate_triple == 0:
             text_count_degenerate_triple = "вироджених трійок немає;"
@@ -128,14 +173,17 @@ def mode_a(): #ДОПИСАТИ ЧОТИРИКУТНИКИ!!!!!!!!
         print(f"максимальна відстань дорівнює {max_distance[0]} (між {max_distance[1][0]} і {max_distance[1][1]});")
         print(text_count_degenerate_triple)
 
-
         if not right_triangles:
-            print("прямокутних трикутників немає.")
+            print("прямокутних трикутників немає;")
         else:
             print(f"прямокутних трикутників: {len(right_triangles)}:")
             for triangle in right_triangles:
                 right_angle = get_right_angle(triangle)
-                print(f"  - {triangle} з прямим кутом у точці: {right_angle};")
+                print(f"{triangle} з прямим кутом у точці: {right_angle};")
+        if len(planar_rectangle) == 0:
+            print("прямокутників немає;")
+        else:
+            print(f"к-сть плоских прямокуників: {len(planar_rectangle)} з площею {area} та периметром {perimeter};")
 
 
 def mode_b():
@@ -145,5 +193,8 @@ def mode_b():
 def mode_c():
     pass
 
+input_placeholder = "Введіть точки у тривимірному просторі (у форматі 'X1 Y1 Z1, X2 Y2 Z2, X3 Y3 Z3'): "
+coordinates = split_points(input(input_placeholder).strip())
+mode_a(coordinates)
 
-mode_a()
+#1 4 -2, 7 7 -2, 3 3 0, 5 8 -4, 4 2 2, 9 6 0
