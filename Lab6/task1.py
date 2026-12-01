@@ -1,17 +1,18 @@
-import time
 import math
 
 
-def calculate_sum_of_digit(n):
+def calculate_sum_of_digit(n, k) -> int:
+    """Обчислює суму цифр"""
     length = int(math.log10(n) + 1)
     result = 0
     for i in range(1, length + 1):
         last_digit = n % 10
         n = n // 10
-        result += last_digit**2
+        result += last_digit**k
     return result
 
-def is_happy(n, k):
+
+def is_happy(n, k) -> bool:
     """
     Перевіряє, чи є число n k-щасливим.
 
@@ -38,9 +39,9 @@ def is_happy(n, k):
     >>> is_happy(10, 3)
     True
     >>> is_happy(55, 3)
-    True
+    False
     >>> is_happy(136, 3)
-    True
+    False
     >>> is_happy(2, 3)
     False
 
@@ -50,19 +51,13 @@ def is_happy(n, k):
     >>> is_happy(1000, 2)
     True
     """
-    bunny = n
-    for _ in range(999):
-        turtle = calculate_sum_of_digit(n)
-        n = turtle
-        bunny = calculate_sum_of_digit(turtle)
-        bunny = n
-        print(turtle, bunny)
+    turtle = n
+    bunny = calculate_sum_of_digit(n, k)
 
-        if turtle == bunny:
-            return False
-        elif turtle == bunny == 1:
-            return True
-
+    while bunny != 1 and turtle != bunny:
+        turtle = calculate_sum_of_digit(turtle, k)
+        bunny = calculate_sum_of_digit(calculate_sum_of_digit(bunny, k), k)
+    return bunny == 1
 
 
 n = int(input("n = "))
