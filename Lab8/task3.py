@@ -51,7 +51,7 @@ def char_checker(equation):
     return True
 
 
-def solve_quadratic(equation):
+def solve_quadratic(equation: str) -> tuple[float | None, float | None]:
     """
     Знаходить дійсні корені квадратного рівняння у порядку зростання.
 
@@ -81,7 +81,7 @@ def solve_quadratic(equation):
     elif d == 0:
         x1 = -b / (2 * a)
         return round(x1, 3), None
-    elif d < 0:
+    else:
         return None, None
 
 
