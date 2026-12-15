@@ -31,7 +31,7 @@ def get_sequence_length(N: int) -> int:
     """
     length = 0
     for num in range(1, N + 1):
-        length += math.floor(math.log10(num**2)) + 1
+        length += math.floor(math.log10(num ** 2)) + 1
     return length
 
 
@@ -42,7 +42,7 @@ def get_sequence_count_block_of_squares(N: int) -> int:
         if length >= N:
             break
         blocks_of_squares += 1
-        length += math.floor(math.log10(num**2)) + 1
+        length += math.floor(math.log10(num ** 2)) + 1
     return blocks_of_squares
 
 
@@ -81,12 +81,12 @@ def find_kth_digit_info(target_k: int) -> tuple[int, int]:
     for num in range(1, target_k + 1):
         if length >= target_k:
             break
-        length += math.floor(math.log10(num**2)) + 1
+        length += math.floor(math.log10(num ** 2)) + 1
 
     hidden_number = length - target_k
     # це кількість чисел яка не ввійшла в кількість чисел заданої позиції
 
-    k_number = (blocks_of_squares**2 // (10**hidden_number)) % 10
+    k_number = (blocks_of_squares ** 2 // (10 ** hidden_number)) % 10
 
     return (k_number, blocks_of_squares)
 
@@ -124,7 +124,7 @@ def get_digits_statistics(k: int) -> list[int]:
     blocks_of_squares = get_sequence_count_block_of_squares(k)
 
     for num in range(1, blocks_of_squares + 1):
-        squares_list.append(num**2)
+        squares_list.append(num ** 2)
 
     for num in squares_list:
         digit = math.floor(math.log10(num)) + 1
@@ -136,7 +136,6 @@ def get_digits_statistics(k: int) -> list[int]:
 
     for digit in digits_list:
         result_list[digit] += 1
-
 
     return result_list
 
@@ -199,6 +198,7 @@ def plot_digits_statistics(k: int) -> None:
     plt.xticks(digits)
     plt.grid(axis="y", linestyle="--", alpha=0.7)
     plt.show()
+
 
 doctest.testmod(verbose=True)
 

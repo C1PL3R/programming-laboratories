@@ -1,6 +1,5 @@
 import useful_functions as uf
 
-
 screen = uf.new_screen(title="Трисекторне сонце з кільцями", width=600, height=600, bg="black")
 t = uf.new_turtle(speed=0, color="blue", size=2)
 
@@ -22,7 +21,6 @@ for i in range(1, 73):
         t.color("orange")
 
     draw_trisector_sun(t)
-
 
 t.hideturtle()
 screen.exitonclick()

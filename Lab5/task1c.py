@@ -74,6 +74,7 @@ def calculate_c_naive(n: int, x: float) -> float:
 
     return f"{product:.5}"
 
+
 c_n_list = [17 * i for i in range(1, 11)]
 c_x_list = [1.001 + 0.0005 * i for i in range(1, 11)]
 

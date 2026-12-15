@@ -221,7 +221,7 @@ def get_right_angle(triangle: tuple[tuple, tuple, tuple] | None) -> tuple | None
 
 
 def get_planar_rectangle(coordinate_quadruples:
-    list[tuple[tuple, tuple, tuple, tuple]] | None) -> list[tuple[tuple, float, float]]:
+list[tuple[tuple, tuple, tuple, tuple]] | None) -> list[tuple[tuple, float, float]]:
     """Знаходить усі четвірки точок, що утворюють плоский прямокутник.
 
     >>> get_planar_rectangle([((0, 0, 0), (3, 0, 0), (3, 4, 0), (0, 4, 0))])

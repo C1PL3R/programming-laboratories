@@ -3,7 +3,6 @@ import time
 
 import useful_functions as uf
 
-
 m1 = 5
 m2 = 500
 
@@ -21,7 +20,7 @@ x2 = 0.0
 
 count_of_touch = 0
 
-screen = uf.new_screen(title="Зіткнення кульок", width=600, height=600,)
+screen = uf.new_screen(title="Зіткнення кульок", width=600, height=600, )
 screen.bgcolor("black")
 screen.tracer(0)
 
@@ -102,6 +101,5 @@ while True:
 
     elif event == "exit":
         break
-
 
 screen.mainloop()

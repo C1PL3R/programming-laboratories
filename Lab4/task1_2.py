@@ -3,17 +3,19 @@ import useful_functions as uf
 screen = uf.new_screen(title="Кольорова розета", width=600, height=600, bg="black")
 t = uf.new_turtle(size=3, speed=0)
 
+
 def draw_color_rosette(t, R: int):
     t.circle(R)
     t.left(10)
 
+
 AUTUMN_FOREST = [
-    "darkgreen",    # Глибокий зелений
-    "olivedrab",    # Оливковий
-    "darkgoldenrod",# Темне золото
+    "darkgreen",  # Глибокий зелений
+    "olivedrab",  # Оливковий
+    "darkgoldenrod",  # Темне золото
     "saddlebrown",  # Теплий коричневий
-    "firebrick",    # Цегляно-червоний
-    "orange"        # Яскравий оранжевий
+    "firebrick",  # Цегляно-червоний
+    "orange"  # Яскравий оранжевий
 ]
 
 for i in range(1, 37):

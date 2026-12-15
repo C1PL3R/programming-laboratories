@@ -90,6 +90,7 @@ def calculate_b_naive(n: int, x: float) -> float:
 
     return res
 
+
 b_n_list = [i for i in range(1, 31)]
 b_x_list = [30] * len(b_n_list)
 

@@ -44,7 +44,7 @@ def get_lucky_numbers(odd_numbers_list: list[int]) -> list[int]:
         step = odd_numbers_list[i]
         if step > len(odd_numbers_list):
             break
-        del odd_numbers_list[step-1 :: step]
+        del odd_numbers_list[step - 1:: step]
         i += 1
     return odd_numbers_list
 
@@ -72,7 +72,7 @@ def amazing_output(lst: list[int], n: int) -> str:
         formatted_text += "  "
         counter += 1
         if counter % 5 == 0:
-                formatted_text += "\n\n"
+            formatted_text += "\n\n"
 
     return formatted_text
 

@@ -40,7 +40,7 @@ def pi_gregory(n_digits: int) -> str:
     value = 4
 
     while True:
-        an = -a_prev * (2*k - 1) / (2*k + 1)
+        an = -a_prev * (2 * k - 1) / (2 * k + 1)
         a_prev = an
         if abs(an) < eps:
             break

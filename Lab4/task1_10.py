@@ -1,6 +1,5 @@
 import useful_functions as uf
 
-
 screen = uf.new_screen(title="Оптична розетка зі зсунутих квадратів", width=600, height=600, bg="black")
 t = uf.new_turtle(speed=0, color="blue", size=2)
 
@@ -23,7 +22,6 @@ def draw_optical_outlet(t):
 
 for i in range(1, 73):
     draw_optical_outlet(t)
-
 
 t.hideturtle()
 screen.exitonclick()

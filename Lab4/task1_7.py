@@ -10,17 +10,17 @@ def draw_colored_hexagonal_spiral(t, x):
 
 
 AUTUMN_FOREST = [
-    "darkgreen",    # Глибокий зелений
-    "olivedrab",    # Оливковий
-    "darkgoldenrod",# Темне золото
+    "darkgreen",  # Глибокий зелений
+    "olivedrab",  # Оливковий
+    "darkgoldenrod",  # Темне золото
     "saddlebrown",  # Теплий коричневий
-    "firebrick",    # Цегляно-червоний
-    "orange"        # Яскравий оранжевий
+    "firebrick",  # Цегляно-червоний
+    "orange"  # Яскравий оранжевий
 ]
 
 for i in range(1, 361):
     t.color(AUTUMN_FOREST[i % len(AUTUMN_FOREST)])
-    t.pensize((i/100) + 1)
+    t.pensize((i / 100) + 1)
     draw_colored_hexagonal_spiral(t=t, x=i)
 
 t.hideturtle()

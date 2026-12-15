@@ -6,8 +6,8 @@ def new_screen(title="Turtle",
                height=600,
                bg="white") -> turtle._Screen:
     """Готує чисте вікно для малювання. Можна викликати скільки завгодно раз"""
-    
-    turtle.TurtleScreen._RUNNING = True # type: ignore[attr-defined]
+
+    turtle.TurtleScreen._RUNNING = True  # type: ignore[attr-defined]
     screen = turtle.Screen()
     screen.clear()
     screen.setup(width, height)
@@ -15,6 +15,7 @@ def new_screen(title="Turtle",
     screen.bgcolor(bg)
     screen.tracer(1)
     return screen
+
 
 def new_turtle(color="black",
                size=2,
@@ -27,10 +28,11 @@ def new_turtle(color="black",
     t.speed(speed)
     return t
 
+
 def jump(t: turtle.Turtle,
-    x: float,
-    y: float,
-    heading: float = 0) -> None:
+         x: float,
+         y: float,
+         heading: float = 0) -> None:
     """Переносить черепашку в точку (x, y) без малювання і задає напрямок."""
     t.penup()
     t.goto(x, y)

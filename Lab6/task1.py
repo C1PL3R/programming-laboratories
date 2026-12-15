@@ -8,7 +8,7 @@ def calculate_sum_of_digit(n, k) -> int:
     for i in range(1, length + 1):
         last_digit = n % 10
         n = n // 10
-        result += last_digit**k
+        result += last_digit ** k
     return result
 
 
@@ -109,7 +109,7 @@ def is_abundant(n, alpha):
     >>> is_abundant(32760, 4)
     True
     """
-    #Тут має бути Ваш код
+    # Тут має бути Ваш код
 
 
 def print_formatted_numbers(M, N, mode, alpha=2, k=2):
@@ -149,4 +149,4 @@ def print_formatted_numbers(M, N, mode, alpha=2, k=2):
     >>> print_formatted_numbers(8, 8, mode=1, k=2)
     <BLANKLINE>
     """
-    #Тут має бути Ваш код
+    # Тут має бути Ваш код

@@ -18,16 +18,16 @@ is_date = False
 
 # (bgcolor, dial, hour_hand, min_hand, sec_hand, zero_sec_color)
 analog_theme: list[tuple[str, str, str, str, str, str]] = [
-    ("white", "black", "black", "black", "red", "yellow"), # Світла
-    ("black", "white", "white", "white", "red", "darkgreen"), # Темна
-    ("#0B192C", "white", "#E1F7F5", "#E1F7F5", "#FF6500", "red"), # Cyberpunk
+    ("white", "black", "black", "black", "red", "yellow"),  # Світла
+    ("black", "white", "white", "white", "red", "darkgreen"),  # Темна
+    ("#0B192C", "white", "#E1F7F5", "#E1F7F5", "#FF6500", "red"),  # Cyberpunk
 ]
 
 # (bgcolor, text_color, zero_sec_color)
 digital_theme: list[tuple[str, str, str]] = [
-    ("black", "lime", "yellow"), # Темна
-    ("white", "lime", "darkblue"), # Світла
-    ("#1A1A2E", "#E94560", "darkred"), # Neon Red
+    ("black", "lime", "yellow"),  # Темна
+    ("white", "lime", "darkblue"),  # Світла
+    ("#1A1A2E", "#E94560", "darkred"),  # Neon Red
 ]
 
 count_analog_theme: int = 0
@@ -222,7 +222,7 @@ def set_date(x: float = 0.0, y: float = 0.0):
         is_date = False
 
 
-def set_analog_theme(count:int, theme_list: list):
+def set_analog_theme(count: int, theme_list: list):
     bgcolor, dial_color, hour_hand_color, min_hand_color, sec_hand_color, zero_sec_color = theme_list[count]
 
     screen.bgcolor(bgcolor)
@@ -234,7 +234,7 @@ def set_analog_theme(count:int, theme_list: list):
     return bgcolor, zero_sec_color
 
 
-def set_digital_theme(count:int, theme_list: list):
+def set_digital_theme(count: int, theme_list: list):
     bgcolor, text_color, zero_sec_color = theme_list[count]
 
     digital_dial.clear()

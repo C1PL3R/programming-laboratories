@@ -178,8 +178,8 @@ def get_special_elements(matrix: list[list[int]]) -> list[tuple[int, int]]:
     for i in range(0, len(matrix)):
         for j in range(0, len(matrix[0])):
             if (2 * matrix[i][j] > column_sum[j] and
-            all(el < matrix[i][j] for el in matrix[i][:j]) and
-            all(el > matrix[i][j] for el in matrix[i][j + 1:])):
+                    all(el < matrix[i][j] for el in matrix[i][:j]) and
+                    all(el > matrix[i][j] for el in matrix[i][j + 1:])):
                 result.append((i, j))
 
     return result

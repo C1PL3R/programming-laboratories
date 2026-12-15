@@ -33,7 +33,7 @@ def char_runs(text: str) -> list | list[tuple]:
     return result
 
 
-def longest_run(text):
+def longest_run(text: list[tuple]) -> list[tuple]:
     """
     >>> char_runs("aaabccdddd")
     [('a', 3), ('b', 1), ('c', 2), ('d', 4)]
@@ -53,7 +53,7 @@ def longest_run(text):
     return text[0]
 
 
-def rle_encode(text):
+def rle_encode(text: str) -> str:
     """
     >>> rle_encode("aaabccdddd")
     'a3b1c2d4'
@@ -78,7 +78,7 @@ def rle_encode(text):
     return result_rle_string
 
 
-def is_compressed(rle, seq_string):
+def is_compressed(rle: str, seq_string: str) -> bool:
     """
     >>> is_compressed("a3b1c2d4", "aaabccdddd")
     True

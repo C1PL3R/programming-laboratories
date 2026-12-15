@@ -88,6 +88,7 @@ def calculate_d(n: int, x: float) -> str:
 
     return res
 
+
 #
 # n = int(input("n = "))
 # x = float(input("x = "))
@@ -123,7 +124,6 @@ def calculate_d_naive(n: int, x: float) -> float:
 
 d_n_list = [11 * i for i in range(1, 11)]
 d_x_list = [1.0 + 0.005 * i for i in range(1, 11)]
-
 
 tasks = [
     ("d", d_n_list, d_x_list, calculate_d, calculate_d_naive)

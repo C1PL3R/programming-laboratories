@@ -1,7 +1,6 @@
 import math
 import useful_functions as uf
 
-
 screen = uf.new_screen(title="Математична троянда", width=600, height=600, bg="black")
 t = uf.new_turtle(speed=0, color="blue", size=2)
 
@@ -28,7 +27,6 @@ def draw_mathematical_rose(t, i):
 
 for i in range(0, 181):
     draw_mathematical_rose(t, i)
-
 
 t.hideturtle()
 screen.exitonclick()
